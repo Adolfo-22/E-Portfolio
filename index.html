@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <title>Teaching E-Portfolio</title>
+  <script>
+    try {
+      if (localStorage.getItem('teaching-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+  <script defer src="portfolio-data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <noscript>This teaching portfolio needs JavaScript to display its sections. Please enable it and reopen this page.</noscript>
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="meter" aria-hidden="true"></div>
+  <div class="scrim" hidden></div>
+  <aside id="sidebar" aria-label="Portfolio sidebar"></aside>
+  <div class="workspace">
+    <header id="masthead"></header>
+    <main id="main" tabindex="-1"></main>
+    <button type="button" id="back-top" class="icon-button" aria-label="Back to top" hidden></button>
+  </div>
+  <div id="paper"></div>
+  <dialog id="search" aria-labelledby="search-heading">
+    <div class="dialog-heading">
+      <h2 id="search-heading">Search portfolio</h2>
+      <button type="button" data-action="close" class="icon-button" aria-label="Close search"></button>
+    </div>
+    <form role="search">
+      <label class="search-field">
+        <span class="sr-only">Search all sections</span>
+        <input type="search" placeholder="Search by title, topic or keyword…" autocomplete="off" autofocus>
+      </label>
+    </form>
+    <p class="eyebrow" id="match-count" role="status"></p>
+    <div class="results"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-heading">
+      <h2 id="viewer-title"></h2>
+      <button type="button" data-action="close" class="icon-button" aria-label="Close preview" autofocus></button>
+    </div>
+    <div class="stage"></div>
+    <div class="viewer-footer"></div>
+  </dialog>
+</body>
+</html>
